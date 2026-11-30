@@ -1,4 +1,4 @@
-import { checkPassword, errorResponse, json } from './_lib/server';
+import { checkPassword, errorResponse, json } from './_lib/server.js';
 
 /**
  * POST /api/unlock  { "password": "..." }

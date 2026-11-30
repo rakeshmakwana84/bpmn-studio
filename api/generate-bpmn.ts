@@ -1,5 +1,5 @@
 import type { GenerateResponse } from '../src/types/api';
-import { GENERATE_SYSTEM_PROMPT } from './_lib/prompts';
+import { GENERATE_SYSTEM_PROMPT } from './_lib/prompts.js';
 import {
   MODEL,
   PASSWORD_HEADER,
@@ -12,7 +12,7 @@ import {
   rateLimited,
   readStudioRequest,
   toClaudeMessages,
-} from './_lib/server';
+} from './_lib/server.js';
 
 const RESULT_SCHEMA = {
   type: 'object',

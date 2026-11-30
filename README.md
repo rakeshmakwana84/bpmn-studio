@@ -6,7 +6,7 @@ BPMN Studio is a web app for business process analysts. You upload an existing p
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![React](https://img.shields.io/badge/React-19-61dafb) ![BPMN 2.0](https://img.shields.io/badge/BPMN-2.0-6366f1) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-> **Live demo:** _coming soon (Vercel)_ · **Case study:** [Redesigning card payment disputes](#case-study-card-payment-disputes) · **Contact:** [LinkedIn](https://www.linkedin.com/in/rakesh-makwana-2832809/)
+> **Live demo:** [bpmn-studio-ashen.vercel.app](https://bpmn-studio-ashen.vercel.app/) · **Case study:** [Redesigning card payment disputes](#case-study-card-payment-disputes) · **Contact:** [LinkedIn](https://www.linkedin.com/in/rakesh-makwana-2832809/)
 
 ![BPMN Studio home page](docs/screenshots/home.png)
 

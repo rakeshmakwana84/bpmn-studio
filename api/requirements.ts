@@ -1,5 +1,5 @@
 import type { RequirementsDoc } from '../src/types/api';
-import { REQUIREMENTS_SYSTEM_PROMPT } from './_lib/prompts';
+import { REQUIREMENTS_SYSTEM_PROMPT } from './_lib/prompts.js';
 import {
   MODEL,
   PASSWORD_HEADER,
@@ -12,7 +12,7 @@ import {
   rateLimited,
   readStudioRequest,
   toClaudeMessages,
-} from './_lib/server';
+} from './_lib/server.js';
 
 const str = { type: 'string' } as const;
 const strList = { type: 'array', items: str } as const;

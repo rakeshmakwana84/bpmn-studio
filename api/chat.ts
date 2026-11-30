@@ -1,4 +1,4 @@
-import { CHAT_SYSTEM_PROMPT } from './_lib/prompts';
+import { CHAT_SYSTEM_PROMPT } from './_lib/prompts.js';
 import {
   MODEL,
   PASSWORD_HEADER,
@@ -10,7 +10,7 @@ import {
   rateLimited,
   readStudioRequest,
   toClaudeMessages,
-} from './_lib/server';
+} from './_lib/server.js';
 
 /**
  * POST /api/chat
