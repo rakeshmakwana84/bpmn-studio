@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- No diagram layout on purpose: BPMN Studio generates it with bpmn-auto-layout on open. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_Onboarding" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="Process_Onboarding" name="Employee onboarding" isExecutable="false">
+    <bpmn:startEvent id="Start_Offer" name="Offer accepted">
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_Record" name="Create employee record">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="Split">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="Task_Accounts" name="Create IT accounts">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:manualTask id="Task_Laptop" name="Prepare laptop">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:sendTask id="Task_Welcome" name="Send welcome pack">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:parallelGateway id="Join">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Task_FirstDay" name="Run first-day induction">
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End_Ready" name="Employee ready">
+      <bpmn:incoming>F10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F1" sourceRef="Start_Offer" targetRef="Task_Record" />
+    <bpmn:sequenceFlow id="F2" sourceRef="Task_Record" targetRef="Split" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Split" targetRef="Task_Accounts" />
+    <bpmn:sequenceFlow id="F4" sourceRef="Split" targetRef="Task_Laptop" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Split" targetRef="Task_Welcome" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Task_Accounts" targetRef="Join" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Task_Laptop" targetRef="Join" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Task_Welcome" targetRef="Join" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Join" targetRef="Task_FirstDay" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Task_FirstDay" targetRef="End_Ready" />
+  </bpmn:process>
+</bpmn:definitions>
